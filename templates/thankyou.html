@@ -21,13 +21,6 @@
       <p class="grade">Grade: {{ result.grade }}</p>
     </div>
 
-    {% if sheet_status == "not_configured" %}
-    <p class="note">Note: Google Sheet is not configured yet, so this response was not
-      saved to a sheet (see sheets.py setup instructions). The CSV file below has all responses.</p>
-    {% elif sheet_status and sheet_status.startswith("error") %}
-    <p class="note">Note: could not save to Google Sheet ({{ sheet_status }}). Responses are saved in CSV.</p>
-    {% endif %}
-
     <a class="btn-submit" href="/download_pdf/{{ report_id }}">Download PDF Report</a>
     <br><br>
     <p style="font-size: 12px; color: #666;">
