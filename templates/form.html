@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Observation Form</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+</head>
+<body>
+<div class="container">
+  <h1>Teacher Observation Form</h1>
+
+  <form id="quizForm" action="/submit" method="POST" onsubmit="return validateForm()">
+
+    <div class="card">
+      <h2>Basic Details</h2>
+      <div class="grid-2">
+        <label>Observer Name
+          <input type="text" name="observer_name" required>
+        </label>
+        <label>Teacher Name
+          <input type="text" name="teacher_name" required>
+        </label>
+        <label>School Name
+          <input type="text" name="school_name" required>
+        </label>
+        <label>Date
+          <input type="date" name="obs_date" required>
+        </label>
+        <label>Time
+          <input type="time" name="obs_time" required>
+        </label>
+      </div>
+    </div>
+
+    {% for sec in section_order %}
+    <div class="card section">
+      <h2>Section {{ sec }}: {{ sections[sec].title }}</h2>
+
+      {% for q in sections[sec].questions %}
+      {% set qi = loop.index0 %}
+      <div class="question">
+        <p class="q-text">{{ loop.index }}. {{ q }}</p>
+        <div class="options">
+          {% set opts = get_options_for(sec, qi) %}
+          {% for opt in opts %}
+          <label class="option">
+            <input type="radio" name="q_{{ sec }}_{{ qi }}" value="{{ loop.index }}" required>
+            {{ opt }}
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+
+    <div class="submit-bar">
+      <button type="submit" class="btn-submit">Submit</button>
+    </div>
+  </form>
+</div>
+
+<script>
+function validateForm() {
+    const form = document.getElementById('quizForm');
+    const radios = form.querySelectorAll('input[type=radio]');
+    const names = new Set();
+    radios.forEach(r => names.add(r.name));
+    for (const name of names) {
+        const checked = form.querySelector(`input[name="${name}"]:checked`);
+        if (!checked) {
+            alert('Please answer all questions before submitting.');
+            return false;
+        }
+    }
+    return true;
+}
+</script>
+</body>
+</html>

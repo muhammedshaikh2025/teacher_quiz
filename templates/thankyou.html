@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Submission Received</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+</head>
+<body>
+<div class="container thankyou">
+  <div class="card center">
+    <h1>Thank You!</h1>
+    <p>Your observation form has been submitted successfully.</p>
+
+    <div class="result-box">
+      <p><strong>Teacher:</strong> {{ meta.teacher }}</p>
+      <p><strong>School:</strong> {{ meta.school }}</p>
+      <p class="big-score">{{ result.grand_total }} / {{ result.max_total }}
+        <span class="pct">({{ result.percentage }}%)</span>
+      </p>
+      <p class="grade">Grade: {{ result.grade }}</p>
+    </div>
+
+    {% if sheet_status == "not_configured" %}
+    <p class="note">Note: Google Sheet is not configured yet, so this response was not
+      saved to a sheet (see sheets.py setup instructions). The CSV file below has all responses.</p>
+    {% elif sheet_status and sheet_status.startswith("error") %}
+    <p class="note">Note: could not save to Google Sheet ({{ sheet_status }}). Responses are saved in CSV.</p>
+    {% endif %}
+
+    <a class="btn-submit" href="/download_pdf/{{ report_id }}">Download PDF Report</a>
+    <br><br>
+    <p style="font-size: 12px; color: #666;">
+      Supervisors: <a href="/csv_login" style="color: #4C72B0; text-decoration: underline;">Login to download all responses</a>
+    </p>
+  </div>
+</div>
+</body>
+</html>
