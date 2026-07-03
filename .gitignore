@@ -1,0 +1,9 @@
+# Ignore generated PDF output
+generated_pdfs/
+
+# Ignore Python bytecode and caches
+__pycache__/
+*.py[cod]
+
+# Ignore local virtual environment
+.venv/
